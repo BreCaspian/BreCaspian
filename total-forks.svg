@@ -1,9 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="78" height="20" role="img" aria-label="Forks: 43">
+<svg xmlns="http://www.w3.org/2000/svg" width="93" height="20" role="img" aria-label="Forks: 43">
   <title>Total forks: 43</title>
-  <rect width="46" height="20" fill="#555"/>
-  <rect x="46" width="32" height="20" fill="#399bc2"/>
+  <rect width="61" height="20" fill="#555"/>
+  <rect x="61" width="32" height="20" fill="#399bc2"/>
+  <g fill="none" stroke="#80DAFF" stroke-width="1.5" stroke-linecap="round">
+    <path d="M7 7v1.5Q7 10 9 10h5q2 0 2-1.5V7M11.5 10v3.5"/>
+    <circle cx="7" cy="5.25" r="1.65"/>
+    <circle cx="16" cy="5.25" r="1.65"/>
+    <circle cx="11.5" cy="15" r="1.65"/>
+  </g>
   <g fill="white" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" text-anchor="middle">
-    <text x="23" y="14">Forks</text>
-    <text x="62" y="14">43</text>
+    <text x="38" y="14">Forks</text>
+    <text x="77" y="14">43</text>
   </g>
 </svg>
