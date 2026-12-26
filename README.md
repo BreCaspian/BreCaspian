@@ -11,7 +11,28 @@ My goal is to develop intelligent systems that can adapt to changing conditions 
 - 💬 Happy to discuss computer vision, robotics, and autonomous systems.
 
  ☕ Beyond robotics, I enjoy experimenting in the kitchen, drinking coffee, and sharing knowledge. 
-  ![Profile Views](https://komarev.com/ghpvc/?username=BreCaspian&color=brightgreen)
+
+<!-- GitHub Statistics -->
+<p align="center">
+  <a href="https://github.com/BreCaspian?tab=repositories">
+    <img height="20" src="https://img.shields.io/github/stars/BreCaspian?style=social" alt="GitHub Stars">
+  </a>
+  <a href="https://github.com/BreCaspian?tab=repositories">
+    <img height="20" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2FBreCaspian&query=%24.public_repos&label=Repositories&style=flat&logo=github&logoColor=white&color=4183C4" alt="Repositories">
+  </a>
+  <a href="https://github.com/search?q=author%3ABreCaspian&type=commits">
+    <img height="20" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fsearch%2Fcommits%3Fq%3Dauthor%253ABreCaspian%26per_page%3D1&query=%24.total_count&label=Total%20Commits&style=flat-square&logo=git&logoColor=white&color=8957E5" alt="Total Commits">
+  </a>
+  <a href="https://github.com/BreCaspian/BreCaspian/commits/main">
+    <img height="20" src="https://img.shields.io/github/last-commit/BreCaspian/BreCaspian?style=flat-square&logo=git&logoColor=F97352&label=Last%20Commit&color=2EA88A" alt="Last Commit">
+  </a>
+  <a href="https://github.com/BreCaspian/BreCaspian/forks">
+    <img height="20" src="https://img.shields.io/github/forks/BreCaspian/BreCaspian?style=flat-square&label=Forks&color=399BC2" alt="Forks">
+  </a>
+  <a href="https://github.com/BreCaspian">
+    <img height="20" src="https://komarev.com/ghpvc/?username=BreCaspian&color=brightgreen" alt="Profile Views">
+  </a>
+</p>
 
 
 <!-- ------------------------------------------------------------------  -->
