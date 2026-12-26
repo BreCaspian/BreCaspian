@@ -1,0 +1,52 @@
+name: Update total forks
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/total-forks.yml
+  schedule:
+    - cron: "23 */6 * * *"
+
+permissions:
+  contents: write
+
+concurrency: total-forks
+
+jobs:
+  badge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Sum forks across all public repositories and publish the badge
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          owner="${GITHUB_REPOSITORY_OWNER}"
+          gh api --paginate "/users/$owner/repos?type=owner&per_page=100" > pages.json
+          total=$(jq -es '[.[][] | select(.private == false)] | unique_by(.id) | map(.forks_count) | add // 0' pages.json)
+          [[ "$total" =~ ^[0-9]+$ ]]
+          echo "Public forks: $total"
+          width=$((18 + 7 * ${#total}))
+          size=$((46 + width))
+          cat > total-forks.svg <<SVG
+          <svg xmlns="http://www.w3.org/2000/svg" width="$size" height="20" role="img" aria-label="Forks: $total">
+            <title>Total forks: $total</title>
+            <rect width="46" height="20" fill="#555"/>
+            <rect x="46" width="$width" height="20" fill="#399bc2"/>
+            <g fill="white" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" text-anchor="middle">
+              <text x="23" y="14">Forks</text>
+              <text x="$((46 + width / 2))" y="14">$total</text>
+            </g>
+          </svg>
+          SVG
+          api="/repos/$GITHUB_REPOSITORY"
+          branch=$(gh api "$api" --jq '.default_branch')
+          target="$api/contents/total-forks.svg"
+          old=$(gh api "$api/contents/?ref=$branch" --jq '.[] | select(.name=="total-forks.svg") | .sha')
+          if [[ "$old" == "$(git hash-object total-forks.svg)" ]]; then exit 0; fi
+          args=()
+          if [[ -n "$old" ]]; then args+=(-f "sha=$old"); fi
+          gh api --silent -X PUT "$target" -f "branch=$branch" -f "message=Update total forks badge" \
+            -f "content=$(base64 -w0 total-forks.svg)" "${args[@]}"
