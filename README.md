@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./eagle-clouds.gif" width="100%" alt="Eagle soaring above the clouds">
+  <img src="./eagle.png" width="100%" alt="Eagle soaring above the clouds">
 </p>
 
 My research primarily focuses on Computer Vision and Reinforcement Learning, with particular interest in robotic perception in complex environments and the development of more flexible and generalizable control policies.I enjoy exploring how intelligent systems can perceive, adapt, and act reliably in challenging real-world scenarios.Outside of research, I enjoy cooking and experimenting in the kitchen.Feel free to reach out to me anytime via email. My friends usually call me Yao. [![Donate](https://img.shields.io/badge/Donate-UNICEF-blue)](https://donate.unicef.org.hk/zh-hant/one-time&HAC&1500/)  ![](https://komarev.com/ghpvc/?username=BreCaspian\&color=brightgreen) 
