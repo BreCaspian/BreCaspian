@@ -5,12 +5,12 @@
 Hello, I'm Yao ! I work on Computer Vision and Robotics, particularly robotic perception in complex environments and robust control under uncertainty. 
 My goal is to develop intelligent systems that can adapt to changing conditions and operate reliably in the real world.
 
-- 🔭 Research · Robotic Perception and Robust Control
-- 🌱 Exploring · SLAM and Reinforcement Learning
-- 🤝 Collaboration · Research and open-source projects
-- 💬 Interests · Computer Vision, Robotics, and Autonomous Systems
+- 🔭 Working on robotic perception and robust control.
+- 🌱 Exploring SLAM and reinforcement learning.
+- 🤝 Open to research collaborations and open-source projects.
+- 💬 Happy to discuss computer vision, robotics, and autonomous systems.
 
- ☕.Beyond robotics, I enjoy experimenting in the kitchen, drinking coffee, and sharing knowledge. 
+ ☕ Beyond robotics, I enjoy experimenting in the kitchen, drinking coffee, and sharing knowledge. 
   ![Profile Views](https://komarev.com/ghpvc/?username=BreCaspian&color=brightgreen)
 
 
