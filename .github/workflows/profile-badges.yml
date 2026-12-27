@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths: ['.github/workflows/profile-badges.yml']
   schedule:
-    - cron: '43 */6 * * *'
+    - cron: '43 */2 * * *'
 
 permissions:
   contents: write
