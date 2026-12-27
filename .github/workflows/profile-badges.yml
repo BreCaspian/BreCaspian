@@ -96,7 +96,7 @@ jobs:
           print(sum(counts))
           PY
           ) && [[ "$total" =~ ^[1-9][0-9]*$ ]]; then
-            badge all-contributions.svg "All Contributions" "$total" B96B13 121 "$activity" 0
+            badge all-contributions.svg "Contributions" "$total" B96B13 104 "$activity" 0
           else
             echo "::warning::Contribution totals unavailable. Keeping previous badge."
             failed=1
