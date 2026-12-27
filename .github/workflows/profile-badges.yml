@@ -1,0 +1,83 @@
+name: Refresh public profile badges
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/profile-badges.yml']
+  schedule:
+    - cron: '43 */6 * * *'
+
+permissions:
+  contents: write
+concurrency: refresh-profile-badges
+jobs:
+  badges:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Refresh only verified counts
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          owner="$GITHUB_REPOSITORY_OWNER"
+          badge() {
+            local file="$1" label="$2" value="$3" color="$4" left="$5" icon="$6" radius="$7"
+            local right=$((15 + 7 * ${#value}))
+            local w=$((left + right))
+            cat > "$file" <<SVG
+          <svg xmlns="http://www.w3.org/2000/svg" width="$w" height="20" role="img" aria-label="$label: $value">
+            <title>$label: $value</title>
+            <clipPath id="edge"><rect width="$w" height="20" rx="$radius"/></clipPath>
+            <g clip-path="url(#edge)">
+              <rect width="$w" height="20" fill="#555"/>
+              <rect x="$left" width="$right" height="20" fill="#$color"/>
+            </g>
+            $icon
+            <g font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" fill="#fff" text-anchor="middle">
+              <text x="$(( (left + 18) / 2 ))" y="14">$label</text>
+              <text x="$((left + right / 2))" y="14">$value</text>
+            </g>
+          </svg>
+          SVG
+            git add -- "$file"
+          }
+          book='<g fill="none" stroke="#7DD3FC" stroke-width="1.35" stroke-linejoin="round"><path d="M5 8l7-4 7 4-7 4zM5 8v4l7 4 7-4V8M12 12v4M6 10.5l6 3.4 6-3.4"/></g>'
+          giticon='<g transform="translate(12 10) rotate(45)"><rect x="-5.6" y="-5.6" width="11.2" height="11.2" rx="1.3" fill="#D8B4FE"/><path d="M-6-2H2M-2-2L2 2" stroke="#555" stroke-width="1.2"/><g fill="#555"><circle cx="-2" cy="-2" r="1.3"/><circle cx="2" cy="-2" r="1.3"/><circle cx="2" cy="2" r="1.3"/></g></g>'
+          failed=0
+          if repos=$(gh api "users/$owner" | jq -er '.public_repos | numbers') && [[ "$repos" =~ ^[1-9][0-9]*$ ]]; then
+            badge repositories.svg Repositories "$repos" 4183C4 98 "$book" 3
+          else
+            echo "::warning::No valid repository count. Keeping previous badge."
+            failed=1
+          fi
+          for delay in 0 15 45; do
+            sleep "$delay"
+            if count=$(gh api -X GET search/commits -f "q=author:$owner" -F per_page=1 | jq -er 'select(.incomplete_results == false) | .total_count | numbers') && [[ "$count" =~ ^[1-9][0-9]*$ ]]; then
+              badge total-commits.svg "Total Commits" "$count" A855F7 107 "$giticon" 0
+              break
+            fi
+            if [[ "$delay" == 45 ]]; then
+              echo "::warning::Commit search failed or incomplete. Keeping previous badge."
+              failed=1
+            fi
+          done
+          echo "failed=$failed" >> "$GITHUB_OUTPUT"
+        id: refresh
+      - name: Publish changed badges
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh public profile counts"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Flag incomplete refresh
+        if: steps.refresh.outputs.failed == '1'
+        run: exit 1
