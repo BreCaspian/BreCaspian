@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="127" height="20" role="img" aria-label="Repositories: 26">
+  <title>Repositories: 26</title>
+  <clipPath id="edge"><rect width="127" height="20" rx="3"/></clipPath>
+  <g clip-path="url(#edge)">
+    <rect width="127" height="20" fill="#555"/>
+    <rect x="98" width="29" height="20" fill="#4183C4"/>
+  </g>
+  <g fill="none" stroke="#7DD3FC" stroke-width="1.35" stroke-linejoin="round"><path d="M5 8l7-4 7 4-7 4zM5 8v4l7 4 7-4V8M12 12v4M6 10.5l6 3.4 6-3.4"/></g>
+  <g font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" fill="#fff" text-anchor="middle">
+    <text x="58" y="14">Repositories</text>
+    <text x="112" y="14">26</text>
+  </g>
+</svg>
