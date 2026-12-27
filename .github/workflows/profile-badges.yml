@@ -58,7 +58,7 @@ jobs:
           for delay in 0 15 45; do
             sleep "$delay"
             if count=$(gh api -X GET search/commits -f "q=author:$owner" -F per_page=1 | jq -er 'select(.incomplete_results == false) | .total_count | numbers') && [[ "$count" =~ ^[1-9][0-9]*$ ]]; then
-              badge total-commits.svg "Total Commits" "$count" A855F7 107 "$giticon" 0
+              badge total-commits.svg "Total Commits" "$count" A855F7 107 "$giticon" 3
               break
             fi
             if [[ "$delay" == 45 ]]; then
@@ -96,7 +96,7 @@ jobs:
           print(sum(counts))
           PY
           ) && [[ "$total" =~ ^[1-9][0-9]*$ ]]; then
-            badge all-contributions.svg "Contributions" "$total" B96B13 104 "$activity" 0
+            badge all-contributions.svg "Contributions" "$total" B96B13 104 "$activity" 3
           else
             echo "::warning::Contribution totals unavailable. Keeping previous badge."
             failed=1
