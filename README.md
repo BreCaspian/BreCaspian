@@ -17,7 +17,7 @@ My goal is to develop intelligent systems that can adapt to changing conditions 
   <a href="https://github.com/BreCaspian?tab=repositories"><img height="20" src="https://img.shields.io/github/stars/BreCaspian?style=social" alt="GitHub Stars"></a>
   <a href="https://github.com/BreCaspian#year-list-container"><img height="20" src="./all-contributions.svg" alt="All Contributions" title="All Contributions · GitHub contribution calendar since account creation"></a>
   <a href="https://github.com/search?q=author%3ABreCaspian&type=commits"><img height="20" src="./total-commits.svg" alt="Total Commits"></a>
-  <a href="https://github.com/BreCaspian/BreCaspian/commits/main"><img height="20" src="https://img.shields.io/github/last-commit/BreCaspian/BreCaspian?style=flat-square&logo=git&logoColor=F97352&label=Last%20Commit&color=2EA88A" alt="Last Commit"></a>
+  <a href="https://github.com/BreCaspian/BreCaspian/commits/main"><img height="20" src="https://img.shields.io/github/last-commit/BreCaspian/BreCaspian?style=flat&logo=git&logoColor=F97352&label=Last%20Commit&color=2EA88A" alt="Last Commit"></a>
   <a href="https://github.com/BreCaspian?tab=repositories"><img height="20" src="./total-forks.svg" alt="Total Forks"></a>
   <a href="https://github.com/BreCaspian"><img height="20" src="https://komarev.com/ghpvc/?username=BreCaspian&color=brightgreen&label=Visitors" alt="Visitors"></a>
 </p>
