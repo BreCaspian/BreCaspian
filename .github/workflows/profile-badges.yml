@@ -66,6 +66,41 @@ jobs:
               failed=1
             fi
           done
+          activity='<g fill="none" stroke="#FFD179" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h3l2.4-6 3.2 10 2.2-6 1 2H19"/></g>'
+          if total=$(python3 - <<'PY'
+          import datetime as dt
+          import json, os, subprocess
+
+          def profile(fields):
+              query = 'query($login:String!){user(login:$login){' + fields + '}}'
+              result = json.loads(subprocess.check_output([
+                  'gh', 'api', 'graphql', '-f', 'query=' + query,
+                  '-f', 'login=' + os.environ['GITHUB_REPOSITORY_OWNER']
+              ], timeout=35))
+              if result.get('errors'):
+                  raise ValueError('Incomplete GitHub response')
+              return result['data']['user']
+
+          start = int(profile('createdAt')['createdAt'][:4])
+          now = dt.datetime.now(dt.timezone.utc)
+          years = range(start, now.year + 1)
+          fields = []
+          for year in years:
+              end = now.strftime('%Y-%m-%dT%H:%M:%SZ') if year == now.year else f'{year}-12-31T23:59:59Z'
+              fields.append(f'y{year}:contributionsCollection(from:"{year}-01-01T00:00:00Z",to:"{end}")'
+                            '{contributionCalendar{totalContributions}}')
+          data = profile(' '.join(fields))
+          counts = [data[f'y{y}']['contributionCalendar']['totalContributions'] for y in years]
+          if not all(type(n) is int and n >= 0 for n in counts):
+              raise ValueError('Invalid contribution count')
+          print(sum(counts))
+          PY
+          ) && [[ "$total" =~ ^[1-9][0-9]*$ ]]; then
+            badge all-contributions.svg "All Contributions" "$total" B96B13 121 "$activity" 0
+          else
+            echo "::warning::Contribution totals unavailable. Keeping previous badge."
+            failed=1
+          fi
           echo "failed=$failed" >> "$GITHUB_OUTPUT"
         id: refresh
       - name: Publish changed badges
