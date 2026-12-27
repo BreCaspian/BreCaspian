@@ -1,7 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="93" height="20" role="img" aria-label="Forks: 41">
   <title>Total forks: 41</title>
+  <clipPath id="edge"><rect width="93" height="20" rx="3"/></clipPath>
+  <g clip-path="url(#edge)">
   <rect width="61" height="20" fill="#555"/>
   <rect x="61" width="32" height="20" fill="#399bc2"/>
+  </g>
   <g fill="none" stroke="#80DAFF" stroke-width="1.5" stroke-linecap="round">
     <path d="M7 7v1.5Q7 10 9 10h5q2 0 2-1.5V7M11.5 10v3.5"/>
     <circle cx="7" cy="5.25" r="1.65"/>
