@@ -5,7 +5,7 @@ on:
     paths:
       - .github/workflows/total-forks.yml
   schedule:
-    - cron: "23 */6 * * *"
+    - cron: "23 */2 * * *"
 
 permissions:
   contents: write
