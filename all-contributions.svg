@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="147" height="20" role="img" aria-label="Contributions: 1162">
-  <title>Contributions: 1162</title>
-  <clipPath id="edge"><rect width="147" height="20" rx="0"/></clipPath>
+<svg xmlns="http://www.w3.org/2000/svg" width="147" height="20" role="img" aria-label="Contributions: 1167">
+  <title>Contributions: 1167</title>
+  <clipPath id="edge"><rect width="147" height="20" rx="3"/></clipPath>
   <g clip-path="url(#edge)">
     <rect width="147" height="20" fill="#555"/>
     <rect x="104" width="43" height="20" fill="#B96B13"/>
@@ -8,6 +8,6 @@
   <g fill="none" stroke="#FFD179" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h3l2.4-6 3.2 10 2.2-6 1 2H19"/></g>
   <g font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" fill="#fff" text-anchor="middle">
     <text x="61" y="14">Contributions</text>
-    <text x="125" y="14">1162</text>
+    <text x="125" y="14">1167</text>
   </g>
 </svg>
